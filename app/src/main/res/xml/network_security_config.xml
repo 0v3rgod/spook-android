@@ -5,6 +5,7 @@
         <domain includeSubdomains="true">127.0.0.1</domain>
         <domain includeSubdomains="true">192.0.2.20</domain>
         <domain includeSubdomains="true">192.0.2.12</domain>
+        <domain includeSubdomains="true">192.0.2.11</domain>
         <domain includeSubdomains="true">192.0.2.15</domain>
     </domain-config>
     <base-config cleartextTrafficPermitted="false">
