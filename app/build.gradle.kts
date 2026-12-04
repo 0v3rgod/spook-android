@@ -16,8 +16,8 @@ android {
         applicationId = "com.taylor.pentestlink"
         minSdk = 29
         targetSdk = 36
-        versionCode = 20
-        versionName = "1.20"
+        versionCode = 21
+        versionName = "1.21"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -56,6 +56,16 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.work.runtime.ktx)
+
+    // Markdown rendering (Markwon)
+    implementation(libs.markwon.core)
+    implementation(libs.markwon.ext.table)
+    implementation(libs.markwon.ext.strikethrough)
+    implementation(libs.markwon.ext.tasklist)
+    implementation(libs.markwon.ext.html)
+    implementation(libs.markwon.image.glide)
+    implementation(libs.glide)
+    ksp(libs.glide.compiler)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

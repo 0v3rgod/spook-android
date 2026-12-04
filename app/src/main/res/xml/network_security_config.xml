@@ -15,6 +15,7 @@
         <domain includeSubdomains="true">127.0.0.1</domain>
         <domain includeSubdomains="true">192.168.0.100</domain>
         <domain includeSubdomains="true">192.168.0.108</domain>
+        <domain includeSubdomains="true">100.71.233.76</domain>
         <domain includeSubdomains="true">100.70.88.101</domain>
         <domain includeSubdomains="true">100.79.55.68</domain>
         <domain includeSubdomains="true">100.88.199.27</domain>
