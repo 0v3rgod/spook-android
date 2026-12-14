@@ -13,6 +13,11 @@
         </intent>
     </queries>
 
+    <!-- Permissoes pedidas em runtime, so quando a funcao e acionada:
+         INTERNET (hub/agente), RUN_COMMAND (Termux), VIBRATE/POST_NOTIFICATIONS
+         (alertas), CAMERA (foto do hub), RECORD_AUDIO (nota de voz),
+         ACCESS_*_LOCATION + BLUETOOTH_* (descoberta/pareamento e Wi-Fi),
+         FOREGROUND_SERVICE/EXACT_ALARM/BOOT (servicos e agendamentos). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -33,7 +38,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:networkSecurityConfig="@xml/network_security_config"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
