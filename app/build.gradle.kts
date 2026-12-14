@@ -1,8 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
+
+// Enderecos locais ficam em local.properties (gitignored), nunca no repositorio.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
+fun localProp(nome: String, padrao: String): String = localProps.getProperty(nome) ?: padrao
 
 android {
     namespace = "com.taylor.pentestlink"
@@ -20,6 +30,15 @@ android {
         versionName = "1.22"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "URL_ARCH", "\"${localProp("spook.urlArch", "http://127.0.0.1:5000")}\"")
+        buildConfigField("String", "URL_HUB_UMBREL", "\"${localProp("spook.urlHubUmbrel", "http://127.0.0.1:5000")}\"")
+        buildConfigField("String", "URL_HUB_ORACLE", "\"${localProp("spook.urlHubOracle", "http://127.0.0.1:5000")}\"")
+        buildConfigField("String", "IP_ARCH", "\"${localProp("spook.ipArch", "127.0.0.1")}\"")
+        buildConfigField("String", "IP_UMBREL", "\"${localProp("spook.ipUmbrel", "127.0.0.1")}\"")
+        buildConfigField("String", "IP_ORACLE", "\"${localProp("spook.ipOracle", "127.0.0.1")}\"")
+        buildConfigField("String", "IP_POCO", "\"${localProp("spook.ipPoco", "127.0.0.1")}\"")
+        buildConfigField("String", "URL_REDMI_LEGACY", "\"${localProp("spook.urlRedmiLegacy", "http://127.0.0.1:8765/")}\"")
     }
 
     buildTypes {
@@ -35,6 +54,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
