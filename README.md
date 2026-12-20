@@ -1,6 +1,6 @@
 # SPOOK Android (PentestLink)
 
-App Android (Kotlin + Jetpack Compose) do ecossistema SPOOK. Comunica-se com o **Relay** (chat, tasks, IA, media, relatórios, pad, finance, reader) e com o **Arch Server** (comandos, métricas, terminal, teclado, scans).
+App Android (Kotlin + Jetpack Compose) do ecossistema SPOOK. Comunica-se com o **Relay** (chat, tasks, IA, media, relatórios, pad, finance) e com o **Arch Server** (comandos, métricas, terminal, teclado, scans).
 
 ![Arquitetura do SPOOK](docs/arquitetura.png)
 
@@ -19,7 +19,6 @@ App Android (Kotlin + Jetpack Compose) do ecossistema SPOOK. Comunica-se com o *
 | **HOME** | Dashboard com status de conexão, bateria do celular, ações rápidas | Relay + Arch |
 | **CHAT** | Mensagens sincronizadas via Socket.IO + Drive (um arquivo por msg) | Relay |
 | **IA** | Assistente (modelo configurado no relay: Ollama no Umbrel ou Groq) com tool-call para scans/comandos | Relay `/ia` |
-| **READER** | Leitor de e-books cross-device (ficha por livro = sha256 do conteúdo) | Relay HTTP + Socket |
 | **PAD** | Notas + Tasks com sync HTTP + Socket (merge 3 vias, calendário) | Relay |
 | **SCANS** | Galeria de relatórios (nmap/nikto/gobuster...) + Termux RUN_COMMAND | Relay (media/relatorios) |
 | **FINANCE** | Despesas e parcelas (Room local + sync relay LWW) | Relay HTTP |
@@ -70,7 +69,7 @@ adb -s <SERIAL_DO_CELULAR> install -r app/build/outputs/apk/debug/app-debug.apk
 | Chave | Padrão | Descrição |
 |-------|--------|-----------|
 | `servidor_url` | `http://<ARCH_TAILSCALE_IP>:5000` | Arch (comandos/métricas/terminal) |
-| `chat_url` | `http://<RELAY_TAILSCALE_IP>:5000` | Relay (chat/tasks/IA/media/relatorios/pad/finance/reader) |
+| `chat_url` | `http://<RELAY_TAILSCALE_IP>:5000` | Relay (chat/tasks/IA/media/relatorios/pad/finance) |
 | `ia_url` | `http://<RELAY_TAILSCALE_IP>:5000/ia` | Namespace IA do relay |
 | `relatorios_url` | `http://<RELAY_TAILSCALE_IP>:5000` | Relatórios via relay |
 | `media_url` | `http://<RELAY_TAILSCALE_IP>:5000` | Mídia via relay |
@@ -105,7 +104,7 @@ Fora do escopo: aparelho comprometido ou token vazado (nesse caso, gere outro e 
 
 ## English summary
 
-**SPOOK Android** (internal name PentestLink) is the Kotlin/Compose client of the SPOOK stack. Chat, tasks, AI assistant, e-book reader, note pad, scan catalog and finance all sync through a Socket.IO/HTTP relay, while the Arch server executes commands, exposes metrics and streams the desktop mirror. Every hop runs over a private Tailscale tailnet. Pairing is Ed25519-based, the session token lives in `EncryptedSharedPreferences`, and cleartext HTTP is restricted to known tailnet addresses.
+**SPOOK Android** (internal name PentestLink) is the Kotlin/Compose client of the SPOOK stack. Chat, tasks, AI assistant, note pad, scan catalog and finance all sync through a Socket.IO/HTTP relay, while the Arch server executes commands, exposes metrics and streams the desktop mirror. Every hop runs over a private Tailscale tailnet. Pairing is Ed25519-based, the session token lives in `EncryptedSharedPreferences`, and cleartext HTTP is restricted to known tailnet addresses.
 
 
 ## Estrutura principal
@@ -117,7 +116,7 @@ app/src/main/java/com/taylor/pentestlink/
 ├── ConexaoChat.kt     # Socket.IO chat/tasks/pad/IA
 ├── ConexaoNotebook.kt # Socket.IO comandos/métricas/terminal (Arch)
 ├── HubStore.kt        # Modelo local (Task, Expense, Livro, Leitura)
-├── MainActivity.kt    # BottomNav (7 abas), navegação Compose
+├── MainActivity.kt    # BottomNav (6 abas), navegação Compose
 ├── NotificacaoPcServico.kt # Foreground service (notificações do relay)
 ├── Pareamento.kt      # Chaves Ed25519, token de sessão
 ├── TelaDashboard.kt   # Home (status, bateria, ações)
