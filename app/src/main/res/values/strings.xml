@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">SPOOK</string>
+    <string name="acessibilidade_descricao">Permite que as ferramentas do celular do SPOOK (a pedido da IA) leiam a tela, toquem e digitem nos apps. Nada e lido sem uma acao pedida.</string>
 </resources>
